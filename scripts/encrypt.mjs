@@ -1,44 +1,56 @@
-import { randomBytes, createCipheriv, createDecipheriv } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { randomBytes, createCipheriv } from "node:crypto";
+import {
+    mkdirSync,
+    writeFileSync,
+    existsSync
+} from "node:fs";
+
+const keyPath = "secrets/document.key";
+const documentPath = "data/encrypted-document.json";
+
+if (existsSync(keyPath) || existsSync(documentPath)) {
+    throw new Error("Document or encryption key already exists");
+}
+
+const document = "Kruto dvigaeshsa paren";
 
 const key = randomBytes(32);
 const iv = randomBytes(12);
-const document = "Kruto dvigaeshsa paren";
-
-
-//
-
 
 const cipher = createCipheriv("aes-256-gcm", key, iv);
-const encryptedPart =  cipher.update(document, "utf8");
-const encryptedFinal = cipher.final();
-const encrypted = Buffer.concat([encryptedPart, encryptedFinal]);
-const authTag = cipher.getAuthTag();
 
-mkdirSync("secrets", { recursive: true, mode: 0o700 });
-
-writeFileSync("secrets/document.key", key, {
-    flag: "wx",
-    mode: 0o600
-});
-
-
-console.log("Encrypted:", encrypted.toString("hex"));
-console.log("IV:", iv.toString("hex"));
-console.log("AuthTag:", authTag.toString("hex"));
-
-//
-
-
+const encrypted = Buffer.concat([
+    cipher.update(document, "utf8"),
+    cipher.final()
+]);
 
 const encryptedDocument = {
     iv: iv.toString("hex"),
     ciphertext: encrypted.toString("hex"),
-    authTag: authTag.toString("hex")
+    authTag: cipher.getAuthTag().toString("hex")
 };
 
+mkdirSync("secrets", {
+    recursive: true,
+    mode: 0o700
+});
+
+mkdirSync("data", {
+    recursive: true
+});
+
+writeFileSync(keyPath, key, {
+    flag: "wx",
+    mode: 0o600
+});
 
 writeFileSync(
-    "data/encrypted-document.json",
-    JSON.stringify(encryptedDocument, null, 2)
+    documentPath,
+    JSON.stringify(encryptedDocument, null, 2),
+    {
+        flag: "wx",
+        mode: 0o600
+    }
 );
+
+console.log("Document encrypted successfully");

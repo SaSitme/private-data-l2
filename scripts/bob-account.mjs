@@ -1,5 +1,10 @@
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+
+mkdirSync("secrets", {
+    recursive: true,
+    mode: 0o700
+});
 
 const privateKey = generatePrivateKey();
 const bob = privateKeyToAccount(privateKey);

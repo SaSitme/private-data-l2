@@ -15,3 +15,6 @@ circuits/batch-input-real.json
 
 .env
 *.log
+key/public/b-public.pem
+data/bob-key-identity.json
+data/zk-batch/manifest.json
