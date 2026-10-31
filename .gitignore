@@ -1,0 +1,17 @@
+node_modules/
+out/
+cache/
+
+secrets/
+key/private/
+
+data/wrapped-key.json
+data/encrypted-document.json
+data/zk-batch/document-*.json
+data/zk-batch/deployments.json
+
+circuits/build/
+circuits/batch-input-real.json
+
+.env
+*.log

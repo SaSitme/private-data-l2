@@ -1,0 +1,6 @@
+{
+  "address": "0x5Fe55374eb4B02a3F94C7Cd7E685C10ded64136a",
+  "fingerprint": "a2e36bf52bb4c6bdf8b4cc4caf76b709a20e885cbed103d2a4695a1cf4f5dabd",
+  "message": "PrivateDataL2: Bob X25519 key: a2e36bf52bb4c6bdf8b4cc4caf76b709a20e885cbed103d2a4695a1cf4f5dabd",
+  "signature": "0x5e9499f0e27ff0c5b110e5decbf8981ce83c6ab26a040fef5e86aaf5b64c71c679138e05fb374e232a6f3bf7de332731fc866aafa0f8e3b7531a5dc7947645fb1c"
+}
